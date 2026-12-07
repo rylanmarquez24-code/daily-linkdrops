@@ -1,25 +1,4 @@
-name: Convert HTML to SVG
-
-on:
-  push:
-    paths:
-      - 'tsw-v2.html'
-  workflow_dispatch:
-
-permissions:
-  contents: write
-
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install HTML-to-XHTML parser
-        run: pip install beautifulsoup4 lxml
-
-      - name: Convert HTML to valid SVG
+- name: Convert HTML to valid SVG
         run: |
           python3 -c '
           from bs4 import BeautifulSoup
@@ -30,9 +9,12 @@ jobs:
                   d.extract()
           body = soup.find("body") or soup
           xhtml = body.decode_contents()
-          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+          svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100vw 100vh">
             <foreignObject width="100%" height="100%">
-              <div xmlns="http://www.w3.org/1999/xhtml" style="width: 100%; height: 100%;">
+              <div xmlns="http://www.w3.org/1999/xhtml" style="width: 100vw; height: 100vh; margin: 0; padding: 0; overflow: auto;">
+                <style>
+                  html, body {{ width: 100%; height: 100%; margin: 0; padding: 0; }}
+                </style>
                 {xhtml}
               </div>
             </foreignObject>
@@ -40,10 +22,3 @@ jobs:
           with open("tsw-v2.svg", "w", encoding="utf-8") as f:
               f.write(svg)
           '
-
-      - name: Commit and push SVG
-        run: |
-          git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git config --local user.name "github-actions[bot]"
-          git add tsw-v2.svg
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-generate tsw-v2.svg" && git push)
