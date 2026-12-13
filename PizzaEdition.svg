@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="position: absolute; top: 0; left: 0; margin: 0; padding: 0; overflow: hidden;" onload="injectLogo()">
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="100vw"
+     height="100vh"
+     viewBox="0 0 800 600"
+     preserveAspectRatio="xMidYMid slice"
+     style="display:block;">
   
   <script type="text/javascript">
     <![CDATA[
